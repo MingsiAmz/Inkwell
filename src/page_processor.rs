@@ -2,7 +2,11 @@ use std::{fs, path::PathBuf};
 
 use pulldown_cmark::{Options, Parser, html};
 
-use crate::{error::{SitegenError, SitegenResult}, frontmatter::{Frontmatter, FrontmatterApi}, markdown::{Markdown, MarkdownApi}};
+use crate::{
+    error::{SitegenError, SitegenResult},
+    frontmatter::{Frontmatter, FrontmatterApi},
+    markdown::{Markdown, MarkdownApi},
+};
 
 pub trait PageProcessor: std::fmt::Debug + Send + Sync {
     fn name(&self) -> &str;
@@ -45,7 +49,6 @@ impl ProcessorRegistryApi for ProcessorRegistry {
         self.processors.iter().map(|i| i.name()).collect()
     }
 }
-
 
 #[derive(Debug)]
 pub struct MarkdownProcessor {}
