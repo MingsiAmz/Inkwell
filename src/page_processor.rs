@@ -1,6 +1,8 @@
 use std::{fs, path::PathBuf};
 
-use crate::error::{SitegenError, SitegenResult};
+use pulldown_cmark::{Options, Parser, html};
+
+use crate::{error::{SitegenError, SitegenResult}, frontmatter::{Frontmatter, FrontmatterApi}, markdown::{Markdown, MarkdownApi}};
 
 pub trait PageProcessor: std::fmt::Debug + Send + Sync {
     fn name(&self) -> &str;
@@ -30,9 +32,6 @@ impl ProcessorRegistryApi for ProcessorRegistry {
     }
 
     fn process(&self, name: &str, content: &str) -> SitegenResult<String> {
-        if !fs::exists("./template").unwrap_or(false) {
-            let _ = fs::create_dir("./template");
-        }
         let pt = PathBuf::from("./template/").join(name);
         let p = self
             .processors
@@ -48,5 +47,16 @@ impl ProcessorRegistryApi for ProcessorRegistry {
 }
 
 
+#[derive(Debug)]
 pub struct MarkdownProcessor {}
 
+impl PageProcessor for MarkdownProcessor {
+    fn name(&self) -> &str {
+        "markdown"
+    }
+
+    fn process(&self, content: &str) -> SitegenResult<String> {
+        let (meta, body) = Frontmatter::parse_content(content)?;
+        Markdown::render(&body)
+    }
+}

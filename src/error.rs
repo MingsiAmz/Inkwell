@@ -1,4 +1,4 @@
-use std::fmt::Display;
+use std::{fmt::Display, path::{self, PathBuf}};
 
 pub type SitegenResult<T> = Result<T, SitegenError>;
 
@@ -55,3 +55,10 @@ impl std::error::Error for SitegenError {
         }
     }
 }
+
+impl From<std::io::Error> for SitegenError {
+    fn from(value: std::io::Error) -> Self {
+        SitegenError::Io { path: std::path::PathBuf::new(), source: value }
+    }
+}
+
