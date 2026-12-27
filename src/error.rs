@@ -1,7 +1,4 @@
-use std::{
-    fmt::Display,
-    path::{self, PathBuf},
-};
+use std::fmt::Display;
 
 pub type SitegenResult<T> = Result<T, SitegenError>;
 
@@ -53,7 +50,7 @@ impl Display for SitegenError {
 impl std::error::Error for SitegenError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            SitegenError::Io { path, source } => Some(source),
+            SitegenError::Io { path: _, source } => Some(source),
             _ => None,
         }
     }

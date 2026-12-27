@@ -1,10 +1,10 @@
 [package]
-name = "Inkwell"
+name = "inkwell"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "Inkwell"
+name = "inkwell"
 path = "src/bin/main.rs"
 
 [lib]

@@ -1,6 +1,4 @@
-use std::{fs, path::PathBuf};
-
-use pulldown_cmark::{Options, Parser, html};
+use std::path::PathBuf;
 
 use crate::{
     error::{SitegenError, SitegenResult},
@@ -59,7 +57,7 @@ impl PageProcessor for MarkdownProcessor {
     }
 
     fn process(&self, content: &str) -> SitegenResult<String> {
-        let (meta, body) = Frontmatter::parse_content(content)?;
+        let (_meta, body) = Frontmatter::parse_content(content)?;
         Markdown::render(&body)
     }
 }

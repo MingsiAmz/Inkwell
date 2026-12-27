@@ -1,6 +1,6 @@
 use std::{env::args, error::Error, process::ExitCode};
 
-use Inkwell::cli::run;
+use inkwell::cli::run;
 
 fn main() -> ExitCode {
     let args: Vec<String> = args().collect();
