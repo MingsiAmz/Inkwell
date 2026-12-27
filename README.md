@@ -1,5 +1,7 @@
 # Inkwell 墨井
 
+[ENGLISH](./README_EN.md)
+
 轻量级静态网站生成器，将 Markdown 源文件渲染为 HTML 页面，支持 Frontmatter 元数据解析、多页面并发生成与插件式页面处理器。
 
 ## 特性

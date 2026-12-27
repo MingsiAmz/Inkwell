@@ -1,5 +1,7 @@
 # Inkwell
 
+[简体中文](./README.md)
+
 Lightweight static site generator that renders Markdown source files into HTML pages, supporting Frontmatter metadata parsing, concurrent multi-page generation, and a plugin-style page processor.
 
 ## Features
