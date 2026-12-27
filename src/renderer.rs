@@ -69,7 +69,9 @@ impl SiteApi for Site {
                 .and_then(|e| e.to_str())
                 .map(|n| n.trim_end_matches(".md").to_string() + ".html")
                 .unwrap_or_else(|| "page.html".to_string());
+
             let out_path = self.output_dir.join(out_name);
+            
             fs::write(&out_path, &html).map_err(|e| SitegenError::Io {
                 path: out_path.clone(),
                 source: e,
