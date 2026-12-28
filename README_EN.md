@@ -6,7 +6,7 @@ Lightweight static site generator that renders Markdown source files into HTML p
 
 ## Features
 
-- **Multiple subcommands**: `build`, `new`, `version`, `default`, with command-line argument parsing and dispatch, and persistent input/output directories via `default` command and `config.cfg`
+- **Multiple subcommands**: `build`, `new`, `version`, with command-line argument parsing and dispatch
 - **Markdown parsing**: Powered by `pulldown-cmark`, supports headings, bold, italic, inline code, links, unordered lists, paragraphs, tables, strikethrough, task lists
 - **Frontmatter metadata**: YAML-style `---` delimiters, automatically parses title, author and other metadata
 - **Plugin-style page processor**: `PageProcessor` trait + `Box<dyn PageProcessor>` dynamic dispatch, built-in `MarkdownProcessor`
@@ -30,9 +30,6 @@ inkwell version
 
 # Create example site source directory
 inkwell new ./my-site
-
-# Save input/output directories to config file
-inkwell default ./my-site ./out
 
 # Render Markdown directory to HTML
 inkwell build ./my-site ./out

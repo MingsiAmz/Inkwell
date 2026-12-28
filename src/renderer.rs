@@ -71,7 +71,7 @@ impl SiteApi for Site {
                 .unwrap_or_else(|| "page.html".to_string());
 
             let out_path = self.output_dir.join(out_name);
-            
+
             fs::write(&out_path, &html).map_err(|e| SitegenError::Io {
                 path: out_path.clone(),
                 source: e,

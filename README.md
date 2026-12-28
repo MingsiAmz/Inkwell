@@ -6,7 +6,7 @@
 
 ## 特性
 
-- **多子命令**：`build`、`new`、`version`、`default`，支持命令行参数解析与分发，并可通过 `default` 命令将输入输出目录持久化到 `config.cfg`
+- **多子命令**：`build`、`new`、`version`，支持命令行参数解析与分发
 - **Markdown 解析**：基于 `pulldown-cmark`，支持标题、粗体、斜体、行内代码、链接、无序列表、段落、表格、删除线、任务列表
 - **Frontmatter 元数据**：YAML 风格 `---` 分隔符，自动解析标题、作者等元信息
 - **插件式页面处理器**：`PageProcessor` trait + `Box<dyn PageProcessor>` 动态分发，内置 `MarkdownProcessor`
@@ -30,9 +30,6 @@ inkwell version
 
 # 创建示例站点源文件目录
 inkwell new ./my-site
-
-# 将输入输出目录写入配置文件
-inkwell default ./my-site ./out
 
 # 渲染 Markdown 目录为 HTML
 inkwell build ./my-site ./out
